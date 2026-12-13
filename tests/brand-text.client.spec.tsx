@@ -16,6 +16,14 @@ import { bindSnapshotSelector } from '../src/client/bindSnapshotSelector.ts'
  * but the composed props type requires it since dsh 0.2.0-rc.2. */
 const stubUsePanelInfo: BrandTextProps['usePanelInfo'] = () => undefined as never
 
+/** Stand-in for the document portal hook ui-renderer merges into the global
+ * standard props (dsh 0.2.3-alpha.3): BrandText never opens a portal. */
+const stubUseDocumentPortal: BrandTextProps['useDocumentPortal'] = () => () => null
+
+/** Stand-in for the layout viewport hook ui-renderer merges in (0.2.3-alpha.3):
+ * BrandText never reads the viewport size. */
+const stubUseDocumentViewport: BrandTextProps['useDocumentViewport'] = () => ({ width: 0, height: 0 })
+
 function makeStore(overrides: Partial<BrandTextState> = {}): SnapshotStore<BrandTextState> {
   return createSnapshotStore<BrandTextState>({
     status: 'ready',
@@ -34,7 +42,14 @@ function render(store: SnapshotStore<BrandTextState>): { container: HTMLDivEleme
   const root = createRoot(container)
   const useSnapshot = bindSnapshotSelector(store)
   act(() => {
-    root.render(<BrandText useSnapshot={useSnapshot} usePanelInfo={stubUsePanelInfo} />)
+    root.render(
+      <BrandText
+        useSnapshot={useSnapshot}
+        usePanelInfo={stubUsePanelInfo}
+        useDocumentPortal={stubUseDocumentPortal}
+        useDocumentViewport={stubUseDocumentViewport}
+      />,
+    )
   })
   return { container, root }
 }

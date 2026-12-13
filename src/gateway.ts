@@ -32,6 +32,8 @@ interface WebServerLike {
   register(options: {
     kind: 'prefix'
     path: string
+    /** Route auth policy; omitted means `required` upstream, declared here so the intent is explicit. */
+    auth?: 'anonymous' | 'required' | 'deny'
     handler: (req: NodeRequest, res: NodeResponse) => Promise<void> | void
   }): () => void
 }
@@ -78,6 +80,9 @@ export function registerBrandTextGateway(ctx: Context, bridge: BrandTextSettings
     return webServer.register({
       kind: 'prefix',
       path: API_PREFIX,
+      // Same-origin browser POSTs only: keep authenticated admission explicit
+      // instead of relying on the upstream default.
+      auth: 'required',
       handler: async (req, res) => {
         if ((req.method ?? '') !== 'POST') {
           writeJson(res, 405, envelopeError('method-not-allowed', 'POST only'))
