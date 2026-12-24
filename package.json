@@ -1,6 +1,6 @@
 {
   "name": "@huanlin/dsh-plugin-sidebar-brand-text",
-  "version": "0.7.4",
+  "version": "0.7.5",
   "publishConfig": {
     "access": "public"
   },
@@ -55,14 +55,14 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.2.0-alpha.2",
-    "@deepseek-ai/dsh-api-session-controller": "^0.3.0-alpha.1",
-    "@deepseek-ai/dsh-client-locale": "^0.3.0-alpha.1",
-    "@deepseek-ai/dsh-client-store": "^0.3.0-alpha.1",
-    "@deepseek-ai/dsh-client-ui-plugin-manager": "^0.3.0-alpha.1",
-    "@deepseek-ai/dsh-client-ui-renderer": "^0.3.0-alpha.1",
-    "@deepseek-ai/dsh-client-ui-sidebar": "^0.3.0-alpha.1",
-    "@deepseek-ai/dsh-client-ui-slots": "^0.3.0-alpha.1",
-    "@deepseek-ai/dsh-settings": "^0.3.0-alpha.1",
+    "@deepseek-ai/dsh-api-session-controller": "^0.4.0-alpha.1",
+    "@deepseek-ai/dsh-client-locale": "^0.4.0-alpha.1",
+    "@deepseek-ai/dsh-client-store": "^0.4.0-alpha.1",
+    "@deepseek-ai/dsh-client-ui-plugin-manager": "^0.4.0-alpha.1",
+    "@deepseek-ai/dsh-client-ui-renderer": "^0.4.0-alpha.1",
+    "@deepseek-ai/dsh-client-ui-sidebar": "^0.4.0-alpha.1",
+    "@deepseek-ai/dsh-client-ui-slots": "^0.4.0-alpha.1",
+    "@deepseek-ai/dsh-settings": "^0.4.0-alpha.1",
     "@deepseek-ai/schemastery": "~3.20.0-alpha.2",
     "react": "^19.3.1"
   },
